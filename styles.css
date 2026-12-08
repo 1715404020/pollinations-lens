@@ -43,7 +43,7 @@ body {
     }
 
     .workbench {
-        grid-template-columns: minmax(320px, 460px) 1fr;
+        grid-template-columns: minmax(300px, 420px) 1fr;
         gap: 16px;
         align-items: start;
     }
