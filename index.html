@@ -55,47 +55,55 @@
                 <p class="status" id="signin-status">Not signed in yet.</p>
             </section>
 
-            <!-- Camera -->
-            <section class="card" id="camera-card" hidden>
-                <div class="row">
-                    <h2>2. Show it something</h2>
-                    <span class="chip" id="balance-chip">balance —</span>
-                </div>
-                <div class="stage" id="stage">
-                    <video id="video" playsinline muted></video>
-                    <canvas id="canvas" hidden></canvas>
-                </div>
-                <div class="controls">
-                    <button class="primary" id="camera-button" type="button">Start camera</button>
-                    <button class="primary" id="capture-button" type="button" disabled>
-                        Take photo
-                    </button>
-                    <label class="file-button" for="file-input">Or upload a photo</label>
-                    <input id="file-input" type="file" accept="image/*" hidden />
-                </div>
-                <p class="status" id="camera-status">Camera is off.</p>
-            </section>
+            <div class="workbench">
+                <!-- Camera -->
+                <section class="card" id="camera-card" hidden>
+                    <div class="row">
+                        <h2>2. Show it something</h2>
+                        <span class="chip" id="balance-chip">balance —</span>
+                    </div>
+                    <div class="stage" id="stage">
+                        <video id="video" playsinline muted hidden></video>
+                        <canvas id="canvas" hidden></canvas>
+                    </div>
+                    <div class="controls">
+                        <button class="primary" id="camera-button" type="button">
+                            Start camera
+                        </button>
+                        <button class="primary" id="capture-button" type="button" disabled>
+                            Take photo
+                        </button>
+                        <label class="file-button" for="file-input">Or upload a photo</label>
+                        <input id="file-input" type="file" accept="image/*" hidden />
+                    </div>
+                    <p class="status" id="camera-status">Camera is off.</p>
+                </section>
 
-            <!-- Ask -->
-            <section class="card" id="ask-card" hidden>
-                <h2>3. Ask about it</h2>
-                <div class="ask-row">
-                    <input
-                        id="question"
-                        type="text"
-                        value="What am I looking at? Explain it in three short parts."
-                        placeholder="What am I looking at?"
-                        autocomplete="off"
-                    />
-                    <button class="primary" id="ask-button" type="button" disabled>Ask</button>
-                </div>
-                <div class="answer" id="answer" hidden></div>
-                <div class="controls">
-                    <button class="ghost" id="read-button" type="button" hidden>Read aloud</button>
-                    <audio id="audio" hidden controls></audio>
-                </div>
-                <p class="status" id="ask-status"></p>
-            </section>
+                <!-- Ask -->
+                <section class="card" id="ask-card" hidden>
+                    <h2>3. Ask about it</h2>
+                    <div class="ask-row">
+                        <input
+                            id="question"
+                            type="text"
+                            value="What am I looking at? Explain it in three short parts."
+                            placeholder="What am I looking at?"
+                            autocomplete="off"
+                        />
+                        <button class="primary" id="ask-button" type="button" disabled>
+                            Ask
+                        </button>
+                    </div>
+                    <div class="answer" id="answer" hidden></div>
+                    <div class="controls">
+                        <button class="ghost" id="read-button" type="button" hidden>
+                            Read aloud
+                        </button>
+                        <audio id="audio" hidden controls></audio>
+                    </div>
+                    <p class="status" id="ask-status"></p>
+                </section>
+            </div>
 
             <footer class="foot">
                 <p>

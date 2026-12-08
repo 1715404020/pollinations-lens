@@ -145,6 +145,7 @@ async function startCamera() {
             audio: false,
         });
         const video = el("video");
+        video.hidden = false;
         video.srcObject = state.stream;
         await video.play();
         el("stage").classList.add("on");
@@ -174,6 +175,7 @@ function captureFrame() {
     canvas.getContext("2d").drawImage(video, 0, 0, canvas.width, canvas.height);
     state.frame = canvas.toDataURL("image/jpeg", 0.82);
     canvas.hidden = false;
+    video.hidden = true;
     el("ask-button").disabled = false;
     status("camera-status", "Photo captured. Ask the model what it sees.");
 }
@@ -190,6 +192,7 @@ async function loadFile(file) {
             canvas.height = image.height;
             canvas.getContext("2d").drawImage(image, 0, 0);
             canvas.hidden = false;
+            el("video").hidden = true;
             el("stage").classList.add("on");
         };
         image.src = reader.result;
