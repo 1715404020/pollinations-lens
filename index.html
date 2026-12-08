@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Pollinations Lens — learn what your camera sees</title>
+        <meta
+            name="description"
+            content="Point your camera at anything and a Pollinations vision model explains what it sees. You pay from your own Pollinations balance."
+        />
+        <link rel="stylesheet" href="styles.css" />
+    </head>
+    <body>
+        <main class="shell">
+            <header class="head">
+                <p class="eyebrow">Built on Pollinations</p>
+                <h1>Pollinations Lens</h1>
+                <p class="lede">
+                    Point your camera at anything and a Pollinations vision model explains what
+                    it sees. Every answer runs on your own Pollinations account, so the calls are
+                    billed to your balance — the app never holds a shared key.
+                </p>
+                <p>
+                    <a
+                        href="https://raw.githubusercontent.com/pollinations/pollinations/main/packages/ui/src/brand/badge-made-with.svg"
+                        ><img
+                            src="https://raw.githubusercontent.com/pollinations/pollinations/main/packages/ui/src/brand/badge-made-with.svg"
+                            alt="Made with pollinations.ai"
+                            width="180"
+                    /></a>
+                </p>
+            </header>
+
+            <!-- Sign in -->
+            <section class="card" id="signin-card">
+                <h2>1. Sign in with Pollinations Pay</h2>
+                <p class="hint">
+                    The app uses the Pollinations OAuth device flow — the same one the
+                    <code>polli</code> CLI uses. A short code appears; approve it on
+                    Pollinations and the browser receives a token that is stored only in this
+                    browser. No secret key is ever pasted into the page.
+                </p>
+                <button class="primary" id="signin-button" type="button">
+                    Sign in with Pollinations
+                </button>
+                <div class="code-box" id="code-box" hidden>
+                    <p>
+                        Enter this code on
+                        <a id="verify-link" href="https://enter.pollinations.ai/device" target="_blank" rel="noreferrer"
+                            >enter.pollinations.ai</a
+                        >:
+                    </p>
+                    <p class="code" id="user-code">------</p>
+                </div>
+                <p class="status" id="signin-status">Not signed in yet.</p>
+            </section>
+
+            <!-- Camera -->
+            <section class="card" id="camera-card" hidden>
+                <div class="row">
+                    <h2>2. Show it something</h2>
+                    <span class="chip" id="balance-chip">balance —</span>
+                </div>
+                <div class="stage" id="stage">
+                    <video id="video" playsinline muted></video>
+                    <canvas id="canvas" hidden></canvas>
+                </div>
+                <div class="controls">
+                    <button class="primary" id="camera-button" type="button">Start camera</button>
+                    <button class="primary" id="capture-button" type="button" disabled>
+                        Take photo
+                    </button>
+                    <label class="file-button" for="file-input">Or upload a photo</label>
+                    <input id="file-input" type="file" accept="image/*" hidden />
+                </div>
+                <p class="status" id="camera-status">Camera is off.</p>
+            </section>
+
+            <!-- Ask -->
+            <section class="card" id="ask-card" hidden>
+                <h2>3. Ask about it</h2>
+                <div class="ask-row">
+                    <input
+                        id="question"
+                        type="text"
+                        value="What am I looking at? Explain it in three short parts."
+                        placeholder="What am I looking at?"
+                        autocomplete="off"
+                    />
+                    <button class="primary" id="ask-button" type="button" disabled>Ask</button>
+                </div>
+                <div class="answer" id="answer" hidden></div>
+                <div class="controls">
+                    <button class="ghost" id="read-button" type="button" hidden>Read aloud</button>
+                    <audio id="audio" hidden controls></audio>
+                </div>
+                <p class="status" id="ask-status"></p>
+            </section>
+
+            <footer class="foot">
+                <p>
+                    Frames are sent to the Pollinations API for analysis and are not stored by
+                    this app. Sign in at
+                    <a href="https://enter.pollinations.ai/keys">enter.pollinations.ai</a>,
+                    manage the models at
+                    <a href="https://gen.pollinations.ai/models">gen.pollinations.ai/models</a>.
+                </p>
+                <p>
+                    <a
+                        href="https://raw.githubusercontent.com/pollinations/pollinations/main/packages/ui/src/brand/badge-made-with.svg"
+                        ><img
+                            src="https://raw.githubusercontent.com/pollinations/pollinations/main/packages/ui/src/brand/badge-made-with.svg"
+                            alt="Made with pollinations.ai"
+                            width="180"
+                    /></a>
+                </p>
+            </footer>
+        </main>
+        <script src="app.js"></script>
+    </body>
+</html>
