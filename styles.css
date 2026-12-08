@@ -13,6 +13,10 @@
     box-sizing: border-box;
 }
 
+[hidden] {
+    display: none !important;
+}
+
 body {
     margin: 0;
     background: radial-gradient(circle at 20% -10%, #172029 0, var(--bg) 55%);
