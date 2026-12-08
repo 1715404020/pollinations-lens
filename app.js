@@ -190,6 +190,7 @@ async function loadFile(file) {
             canvas.height = image.height;
             canvas.getContext("2d").drawImage(image, 0, 0);
             canvas.hidden = false;
+            el("stage").classList.add("on");
         };
         image.src = reader.result;
         el("ask-button").disabled = false;

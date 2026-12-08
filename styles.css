@@ -48,6 +48,7 @@ h2 {
 .lede {
     color: var(--muted);
     margin: 0 0 18px;
+    font-size: 15px;
 }
 
 .card {
@@ -152,7 +153,7 @@ button:disabled {
     background: #000;
     border: 1px solid var(--line);
     display: none;
-    max-width: 460px;
+    max-width: 400px;
 }
 
 .stage.on {
@@ -163,7 +164,7 @@ video,
 canvas {
     display: block;
     width: 100%;
-    max-height: 260px;
+    max-height: 225px;
     object-fit: contain;
     background: #000;
 }
@@ -199,8 +200,8 @@ canvas {
     background: #0e1216;
     border: 1px solid var(--line);
     border-radius: 10px;
-    padding: 14px;
-    font-size: 15px;
+    padding: 12px;
+    font-size: 14px;
     line-height: 1.5;
 }
 
