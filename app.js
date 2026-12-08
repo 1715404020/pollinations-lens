@@ -107,9 +107,28 @@ async function refreshBalance() {
         const response = await fetch(`${GEN}/account/balance`, {
             headers: { Authorization: `Bearer ${state.token}` },
         });
+        if (response.status === 401) {
+            localStorage.removeItem(TOKEN_KEY);
+            state.token = "";
+            el("signin-card").hidden = false;
+            el("camera-card").hidden = true;
+            el("ask-card").hidden = true;
+            status(
+                "signin-status",
+                "That saved sign-in expired. Sign in again to continue.",
+                "error",
+            );
+            return;
+        }
         if (!response.ok) throw new Error(await errorText(response));
         const balance = await response.json();
-        const total = Number(balance.total ?? balance.tier ?? 0);
+        const total = Number(
+            balance.balance ??
+                balance.accountBalance?.total ??
+                balance.total ??
+                balance.tier ??
+                0,
+        );
         el("balance-chip").textContent = `balance $${total.toFixed(2)}`;
     } catch {
         el("balance-chip").textContent = "balance —";
