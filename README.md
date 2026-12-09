@@ -20,9 +20,10 @@ uses with `polli auth login`:
 4. The page polls `https://enter.pollinations.ai/api/device/token` and receives an access token,
    which is kept in `localStorage` of that browser only.
 
-Nothing is pasted into the page and no secret key is embedded in the repository. Visitors can
-create a key at [enter.pollinations.ai/keys](https://enter.pollinations.ai/keys) if they do not
-have one yet.
+Nothing is pasted into the page and no secret key is embedded in the repository. **Visitors do not
+need to create an API key**: the device flow above signs them in with their normal Pollinations
+account and returns the token the page needs. A key page is only useful for people who want to use
+the API directly from a terminal.
 
 ## What it calls
 
